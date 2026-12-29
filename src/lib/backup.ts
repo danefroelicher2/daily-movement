@@ -1,6 +1,6 @@
 import { isDateKey, todayKey, type DateKey } from './dates'
 import type { DayRecord } from './plan'
-import { defaultSettings, type Settings } from './store'
+import { defaultSettings, type Settings, type Vote, type Votes } from './store'
 
 const APP = 'daily-movement'
 const VERSION = 1
@@ -8,13 +8,14 @@ const VERSION = 1
 export interface Backup {
   days: DayRecord[]
   settings: Settings
+  votes: Votes
 }
 
 export const backupName = (today: DateKey = todayKey()) => `daily-movement-${today}.json`
 
-export function exportBackup(days: Iterable<DayRecord>, settings: Settings): string {
+export function exportBackup(days: Iterable<DayRecord>, settings: Settings, votes: Votes = {}): string {
   const sorted = [...days].sort((a, b) => (a.date < b.date ? -1 : 1))
-  return JSON.stringify({ app: APP, version: VERSION, exportedAt: new Date().toISOString(), settings, days: sorted })
+  return JSON.stringify({ app: APP, version: VERSION, exportedAt: new Date().toISOString(), settings, votes, days: sorted })
 }
 
 type Shape = Record<string, unknown>
@@ -73,9 +74,15 @@ export function parseBackup(text: string): Backup {
   if (new Set((days as DayRecord[]).map((d) => d.date)).size !== days.length) {
     throw new Error('This backup lists the same day twice, so nothing was imported.')
   }
+  // Backups made before likes existed have none.
+  const votes = data.votes ?? {}
+  if (!valuesOf(votes, (v) => v === 'like' || v === 'dislike')) {
+    throw new Error('The likes in this backup are damaged, so nothing was imported.')
+  }
   const s = isObject(data.settings) ? data.settings : {}
   return {
     days: days as DayRecord[],
+    votes: votes as Record<string, Vote>,
     settings: {
       sound: typeof s.sound === 'boolean' ? s.sound : defaultSettings.sound,
       theme: s.theme === 'light' || s.theme === 'dark' ? s.theme : 'system',

@@ -3,32 +3,13 @@ import { both, bothArms, dir, frame, straightOver, type ArmSpec, type LegSpec, t
 import type { Illustration, Prop } from '../types'
 import { add, along, lerp, mul, perp, sub, unit, type V } from '../vec'
 import { foot, pose } from './common'
-
-const Z: V = [0, 0, 1]
-const X: V = [1, 0, 0]
-const Y: V = [0, 1, 0]
-
-function dumbbell(at: V, axis: V, bias = 0): Prop[] {
-  const a = unit(axis)
-  return [
-    { kind: 'rod', from: along(at, a, -7), to: along(at, a, 7), r: 1.5, tone: 'light', bias, fit: true },
-    { kind: 'rod', from: along(at, a, -11), to: along(at, a, -7.5), r: 4.8, bias, fit: true },
-    { kind: 'rod', from: along(at, a, 7.5), to: along(at, a, 11), r: 4.8, bias, fit: true },
-  ]
-}
-const pair = (axis: V) => (s: Solved) => [...dumbbell(gripOf(s.armL), axis), ...dumbbell(gripOf(s.armR), axis)]
+import { BAR, bench, cableStack, dumbbell, highBar, leg, pair, seat, seated, X, Y, Z } from './gear'
 
 /** A point given from the base of the neck in the trunk's own directions. */
 function fromNeck(hip: V, turn: Turn, fwd: number, up: number, out: number): V {
   const f = frame(turn)
   return along(along(along(along(hip, f.u, 50), f.f, fwd), f.u, up), f.r, out)
 }
-
-const leg = (x: number, z: number, top: number): Prop => ({ kind: 'rod', from: [x, 1.5, z], to: [x, top, z], r: 1.8, tone: 'light', fit: true })
-const bench = (x0: number, x1: number, top: number, width = 30): Prop[] => [
-  { kind: 'box', at: [(x0 + x1) / 2, top - 3, 0], size: [x1 - x0, 6, width], tone: 'light', bias: -4, fit: true },
-  ...[x0 + 8, x1 - 8].flatMap((x) => [-1, 1].map((z) => ({ ...leg(x, z * (width / 2 - 4), top - 6), bias: -8 }))),
-]
 
 const goblet = (hip: V, turn: Turn, legs: LegSpec): PoseSpec => {
   const wrist = fromNeck(hip, turn, 17, -18, 4)
@@ -46,12 +27,7 @@ const carrying: ArmSpec = { upper: dir(0, 7), fore: dir(4, 3), hand: [0, -1, 0],
 
 const curlLeg = (shin: V, toes: V): LegSpec => ({ thigh: [-1, 0, 0], shin, toes })
 
-const BAR = 215
 const barGrip = (z: number): ArmSpec => ({ to: [10, BAR - 5.5, z], bend: [-0.25, -1, 0.5], hand: Y, fist: true })
-const highBar = (width: number): Prop[] => [
-  { kind: 'rod', from: [10, BAR, -width], to: [10, BAR, width], r: 1.9, fit: true },
-  ...[-1, 1].map((z): Prop => ({ kind: 'rod', from: [10, 0, z * width], to: [10, BAR + 4, z * width], r: 2.6, tone: 'light', bias: -60 })),
-]
 const hanging = (z: number): PoseSpec => ({
   hip: [2, BAR - 5.5 - 53 - 50, 0],
   ...both(barGrip(z), { thigh: dir(4), shin: dir(-14), toes: dir(40) }),
@@ -60,9 +36,6 @@ const hanging = (z: number): PoseSpec => ({
 const plankFoot = foot(-91.2, 8, { heelUp: 70 })
 
 const pikeFoot = (heelUp: number) => foot(-49, 8.5, { heelUp })
-
-const seat: Prop[] = bench(-20, 22, 44, 34)
-const seated = foot(43, 15, { toes: [1, 0, 0.2], bend: [1, 1, 0.2] })
 
 const inclineHip: V = [0, 53, 0]
 const inclineAt = (tilt: number, hip: V, behind: number, length: number): Prop => {
@@ -79,14 +52,6 @@ const inclineAt = (tilt: number, hip: V, behind: number, length: number): Prop =
 }
 
 const rowFoot = foot(-58, 11, { heelUp: 38 })
-
-const cableStack = (x: number, z = 0): Prop => ({
-  kind: 'box',
-  at: [x, 105, z],
-  size: [12, 210, 22],
-  tone: 'wall',
-  bias: -80,
-})
 
 const shinOf = (l: Solved['legR']) => unit(sub(l.ankle, l.knee))
 

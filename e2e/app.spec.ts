@@ -87,6 +87,8 @@ test('Friday offers two workouts and remembers the choice', async ({ page }) => 
 test('export, reset and import bring the history back', async ({ page }) => {
   await start(page, `day/${TUESDAY}`)
   await page.getByRole('main').getByRole('checkbox').first().click()
+  await page.goto('./#/exercise/plank')
+  await page.getByRole('button', { name: 'Like', exact: true }).click()
   await page.goto('./#/settings')
   // Without a share sheet the file is downloaded, which is what a test can read.
   await page.evaluate(() => Object.defineProperty(navigator, 'canShare', { value: undefined }))
@@ -108,14 +110,52 @@ test('export, reset and import bring the history back', async ({ page }) => {
   await page.locator('input[type=file]').setInputFiles(file)
   await page.getByRole('button', { name: 'Replace' }).click()
   await expect(page.getByText('Imported 1 day.')).toBeVisible()
+  await page.goto('./#/likes')
+  await expect(page.getByRole('main').getByRole('link', { name: /Forearm Plank/ })).toBeVisible()
   await page.goto(`./#/day/${TUESDAY}`)
   await expect(page.getByRole('main').getByRole('checkbox').first()).toBeChecked()
+})
+
+test('movements are tried one at a time, and every like and dislike is kept', async ({ page }) => {
+  await start(page, '')
+  await page.getByRole('main').getByRole('link', { name: /^Push/ }).click()
+  const title = page.getByRole('heading', { level: 2 }).first()
+  await expect(title).toHaveText('Push-Up')
+  await page.getByRole('button', { name: 'Like', exact: true }).click()
+  await expect(title).not.toHaveText('Push-Up')
+  const second = await title.textContent()
+  await page.getByRole('button', { name: 'Dislike' }).click()
+  await expect(title).not.toHaveText(second!)
+  const third = await title.textContent()
+  await expect(page.getByText(/^2 of \d+ decided, 1 liked$/)).toBeVisible()
+
+  // The three dots switch type, and coming back carries on at the first one still open.
+  await page.getByRole('button', { name: 'Choose a type of movement' }).click()
+  await page.getByRole('dialog').getByRole('link', { name: /^Qigong/ }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Qigong')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Choose a type of movement' }).click()
+  await page.getByRole('dialog').getByRole('link', { name: /^Push/ }).click()
+  await expect(title).toHaveText(third!)
+
+  // Opening the app again lands on the same movement.
+  await page.goto('./#/settings')
+  await page.goto('./#/explore')
+  await page.reload()
+  await expect(title).toHaveText(third!)
+
+  await page.goto('./#/likes')
+  await page.reload()
+  await expect(page.getByRole('main').getByRole('link', { name: /^Push-Up/ })).toBeVisible()
+  await page.getByRole('button', { name: /^Disliked/ }).click()
+  await expect(page.getByRole('main').getByRole('listitem')).toHaveCount(1)
+  await expect(page.getByRole('main').getByRole('listitem')).toContainText(second!)
 })
 
 test('works with the server gone', async ({ page }) => {
   const server = await preview({ preview: { port: 0 }, logLevel: 'silent' })
   const url = server.resolvedUrls!.local[0]
-  await page.goto(url)
+  await page.goto(`${url}#/today`)
   await page.getByRole('button', { name: 'I understand' }).click()
   await page.evaluate(() => navigator.serviceWorker.ready)
   await page.getByRole('main').getByRole('checkbox').first().click()

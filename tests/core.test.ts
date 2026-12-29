@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { exerciseById, exercises } from '../src/data/exercises'
+import { categories, exerciseById, exercises, inCategory } from '../src/data/exercises'
 import { activities, sessions, week, weeklyTargets } from '../src/data/schedule'
 import { addDays, isDateKey, todayKey, weekdayIndex, weekOf } from '../src/lib/dates'
+import { nextOpen, tally } from '../src/lib/explore'
 import { buildDay, checkKeys, completion, visibleItems, type DayRecord } from '../src/lib/plan'
 import { lastLift, qigongStreak, runHistory, suggestedChoice, weekTotals } from '../src/lib/progress'
 
@@ -45,6 +46,29 @@ describe('plan data', () => {
       expect(e.steps.length, e.id).toBeGreaterThan(0)
     }
     for (const p of sessions.calisthenics.exercises) expect(exerciseById.get(p.exerciseId)?.harder).toBeTruthy()
+  })
+})
+
+describe('explore', () => {
+  const list = inCategory('push')
+  it('puts every movement in exactly one type', () => {
+    expect(categories.flatMap(inCategory)).toHaveLength(exercises.length)
+    for (const c of categories) expect(inCategory(c).length, c).toBeGreaterThan(8)
+  })
+  it('goes on in the listed order, then back round to the ones passed over', () => {
+    expect(nextOpen(list, {})).toBe(list[0])
+    expect(nextOpen(list, { [list[1].id]: 'like' }, list[0].id)).toBe(list[2])
+    expect(nextOpen(list, {}, list.at(-1)!.id)).toBe(list[0])
+    const allButOne = Object.fromEntries(list.slice(1).map((e) => [e.id, 'dislike' as const]))
+    expect(nextOpen(list, allButOne, list[0].id)).toBeUndefined()
+    expect(nextOpen(list, allButOne)).toBe(list[0])
+  })
+  it('counts only this type', () => {
+    expect(tally(list, { [list[0].id]: 'like', [list[1].id]: 'dislike', plank: 'like' })).toEqual({
+      total: list.length,
+      judged: 2,
+      liked: 1,
+    })
   })
 })
 

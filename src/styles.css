@@ -1383,3 +1383,194 @@ div.month {
   gap: 1rem;
   border-color: var(--main);
 }
+
+/* Explore */
+a.row-main {
+  color: var(--ink);
+  text-decoration: none;
+}
+.explore-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.explore-head h1 {
+  font-size: 2.1rem;
+  letter-spacing: -0.015em;
+}
+.explore-head p,
+.explore-helps,
+.explore-name p {
+  color: var(--muted);
+}
+.more {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--main-soft);
+  color: var(--main);
+}
+.more svg {
+  width: 1.7rem;
+  fill: currentColor;
+}
+.explore-intro {
+  margin: 0.6rem 0 1rem;
+  font-size: 1.1rem;
+}
+.explore-card {
+  padding-bottom: 5.5rem;
+}
+.explore-card > .bar {
+  margin-top: 0.9rem;
+}
+.explore-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+.explore-name h2 {
+  font-size: 1.6rem;
+}
+.explore-name p {
+  flex: none;
+}
+.list-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.8rem;
+}
+.explore-bar {
+  position: fixed;
+  inset: auto 0 calc(env(safe-area-inset-bottom) + 3.65rem);
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 3rem 1fr 3rem;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.explore-bar > button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--main);
+}
+.explore-bar > button:disabled {
+  color: var(--line);
+  cursor: default;
+}
+.explore-bar > button svg {
+  width: 1.7rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.votes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.guide > .votes {
+  margin: 1rem 0;
+}
+.votes button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 3.6rem;
+  padding: 0 0.4rem;
+  border: 1.5px solid var(--control);
+  border-radius: 0.7rem;
+  background: var(--raised);
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+.votes [data-vote='like'][aria-pressed='true'] {
+  border-color: var(--main);
+  background: var(--main);
+  color: var(--on-main);
+}
+.votes [data-vote='dislike'][aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+.vote-mark {
+  flex: none;
+  width: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.row-main > .vote-mark {
+  margin-right: 0.4rem;
+  color: var(--muted);
+}
+.row-main > .vote-mark[data-vote='like'] {
+  fill: var(--main);
+  stroke: var(--main);
+}
+.explore-list {
+  margin-top: 0.8rem;
+}
+.row-main.menu-link {
+  justify-content: space-between;
+  min-height: 3.6rem;
+}
+.menu-link span {
+  color: var(--muted);
+}
+.sheet {
+  width: min(34rem, 100vw);
+  max-width: none;
+  max-height: 88dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1.1rem 1.1rem 0 0;
+  background: var(--raised);
+  color: var(--ink);
+}
+.sheet::backdrop {
+  background: rgb(8 14 13 / 0.6);
+}
+.sheet-body {
+  padding: 0 1.1rem calc(env(safe-area-inset-bottom) + 1rem);
+}
+.sheet-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 0 0.4rem;
+  background: var(--raised);
+}
+@media (min-width: 60rem) {
+  .explore-bar {
+    inset: auto 0 0 11rem;
+    grid-template-columns: 3rem minmax(0, 30rem) 3rem;
+    justify-content: center;
+  }
+  .sheet {
+    margin: auto;
+    border-radius: 1.1rem;
+  }
+}

@@ -22,14 +22,18 @@ npm run preview
 
 The finished app is the `dist` folder. That folder is what goes on a host.
 
+## Explore
+
+Explore shows one movement at a time, by type. The three dots switch type. Like and Dislike are saved on the device and can be changed at any time. The app never ranks, suggests or picks a movement: the order is the order in the data files. The likes do not change the plan in Today.
+
 ## Edit the plan
 
 - `src/data/schedule.ts` holds the week, each session with its sets and reps, the morning routine and the weekly targets.
-- `src/data/exercises.ts` holds the text for each exercise.
+- `src/data/exercises.ts` and `src/data/moreExercises.ts` hold the text and the type of each exercise.
 
 Each day keeps a copy of its plan from the first time it is opened. An edit therefore changes days you have not opened yet, and never a day you already have.
 
-An exercise listed in a session must exist in `exercises.ts` under the same id. A new exercise also needs a drawing in `src/figure/poses/`; without one it shows text only, and `npm test` says which one is missing.
+An exercise listed in a session must exist in one of those two files under the same id. A new exercise also needs a drawing in `src/figure/poses/`; without one it shows text only, and `npm test` says which one is missing.
 
 After an edit, run `npm test`, then `npm run build`.
 

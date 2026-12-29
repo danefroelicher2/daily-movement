@@ -3,7 +3,7 @@ import { exercises } from '../src/data/exercises'
 import { illustrations } from '../src/figure/poses'
 import { ballOf, bodyDots, solvedPoses } from '../src/figure/render'
 import { blend, BONES, type Leg, type Solved } from '../src/figure/skeleton'
-import { dist, dot, len, sub, unit } from '../src/figure/vec'
+import { dist, dot, len, perp, sub, unit } from '../src/figure/vec'
 
 const lowest = (s: Solved) => Math.min(...bodyDots(s).map((d) => d.c[1] - d.r))
 
@@ -25,8 +25,8 @@ function kneeFold(l: Leg): { bend: number; right: number } {
   const thigh = unit(sub(l.knee, l.hip))
   const shin = unit(sub(l.ankle, l.knee))
   const bend = (Math.acos(Math.min(1, dot(thigh, shin))) * 180) / Math.PI
-  // The front of the shin lies between the toes and the top of the foot, pointed or flat.
-  return { bend, right: dot(sub(thigh, shin), sub(l.toes, l.sole)) }
+  // The front of the shin lies between the toes and the top of the foot, pointed or flat, square to the bone.
+  return { bend, right: dot(sub(thigh, shin), perp(sub(l.toes, l.sole), shin)) }
 }
 
 it('has pictures for every exercise', () => {

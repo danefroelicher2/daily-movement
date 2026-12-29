@@ -3,6 +3,10 @@ import { expect, test } from '@playwright/test'
 
 const DAY = '2026-12-22'
 const screens = {
+  'explore types': 'explore',
+  explore: 'explore/push/push-up',
+  'explore list': 'explore/push/all',
+  likes: 'likes',
   day: `day/${DAY}`,
   friday: 'day/2026-12-25',
   run: 'day/2026-12-24',
@@ -26,6 +30,13 @@ for (const theme of ['light', 'dark'] as const) {
       if (name === 'session') {
         await page.reload()
         await page.getByRole('button', { name: 'Begin' }).click()
+      }
+      if (name === 'explore') {
+        // Checked with the menu open first, then without it below.
+        await page.getByRole('button', { name: 'Choose a type of movement' }).click()
+        const open = await new AxeBuilder({ page }).analyze()
+        expect.soft(open.violations.map((v) => v.id), 'menu').toEqual([])
+        await page.getByRole('button', { name: 'Close' }).click()
       }
       const { violations } = await new AxeBuilder({ page }).analyze()
       const problems = violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target} ${n.failureSummary}`))

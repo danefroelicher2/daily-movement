@@ -35,7 +35,8 @@ async function sendFile(name: string, text: string) {
 }
 
 export function Settings() {
-  const { days, settings } = useApp()
+  const { days, settings, votes } = useApp()
+  const judged = Object.keys(votes).length
   const [incoming, setIncoming] = useState<Backup | null>(null)
   const [resetting, setResetting] = useState(false)
   const [message, setMessage] = useState('')
@@ -53,7 +54,7 @@ export function Settings() {
     setIncoming(null)
     setResetting(false)
     try {
-      await replaceEverything(next.days, next.settings)
+      await replaceEverything(next.days, next.settings, next.votes)
       setMessage(done)
     } catch {
       setMessage('That did not work, so nothing was changed.')
@@ -98,14 +99,14 @@ export function Settings() {
       <section className="setting">
         <h2>Your history</h2>
         <p>
-          {days.size ? `${count(days.size)} saved, ` : 'Everything is saved '}only on this device. Clearing browser data
-          erases it, so export a copy now and then.
+          {count(days.size)} and {judged} {judged === 1 ? 'like or dislike' : 'likes and dislikes'} are saved, only on
+          this device. Clearing browser data erases them, so export a copy now and then.
         </p>
         <div className="setting-buttons">
           <button
             type="button"
             className="button"
-            onClick={() => void sendFile(backupName(), exportBackup(days.values(), settings)).then(setMessage)}
+            onClick={() => void sendFile(backupName(), exportBackup(days.values(), settings, votes)).then(setMessage)}
           >
             Export
           </button>
@@ -138,7 +139,7 @@ export function Settings() {
 
       <section className="setting">
         <h2>Start over</h2>
-        <p>Erases every day, run, weight and setting on this device.</p>
+        <p>Erases every day, run, weight, like, dislike and setting on this device.</p>
         <button type="button" className="button danger" onClick={() => setResetting(true)}>
           Reset the app
         </button>
@@ -153,8 +154,9 @@ export function Settings() {
         >
           <p>
             The file holds {count(dates.length)}
-            {dates.length > 0 && `, from ${longDate(dates[0])} to ${longDate(dates[dates.length - 1])}`}. It replaces the{' '}
-            {count(days.size)} on this device.
+            {dates.length > 0 && `, from ${longDate(dates[0])} to ${longDate(dates[dates.length - 1])}`}, and{' '}
+            {Object.keys(incoming.votes).length} likes and dislikes. It replaces the {count(days.size)} and {judged} on
+            this device.
           </p>
         </Dialog>
       )}
@@ -162,10 +164,10 @@ export function Settings() {
         <Dialog
           title="Erase everything?"
           confirm="Erase"
-          onConfirm={() => void replace({ days: [], settings: defaultSettings }, 'Everything was erased.')}
+          onConfirm={() => void replace({ days: [], settings: defaultSettings, votes: {} }, 'Everything was erased.')}
           onCancel={() => setResetting(false)}
         >
-          <p>{count(days.size)} of history will be gone. Only an exported file can bring it back.</p>
+          <p>{count(days.size)} of history and {judged} likes and dislikes will be gone. Only an exported file can bring it back.</p>
         </Dialog>
       )}
     </>

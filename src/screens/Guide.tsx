@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { BackLink } from '../components/BackLink'
+import { HowTo } from '../components/HowTo'
 import { LiftLog } from '../components/LiftLog'
-import { categoryNames, exerciseById, qigongGuidance } from '../data/exercises'
+import { VoteButtons } from '../components/VoteButtons'
+import { categoryNames, exerciseById } from '../data/exercises'
 import { Motion, shapeOf, Still } from '../figure/Figure'
 import { illustrations } from '../figure/poses'
 import { useApp } from '../lib/store'
@@ -24,7 +26,6 @@ export function Guide({ id, date }: { id: string; date?: string }) {
     )
   }
   const drawing = illustrations[id]
-  const demo = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${exercise.name} proper form`)}`
   return (
     <article className="guide">
       <BackLink fallback="library" />
@@ -60,40 +61,8 @@ export function Guide({ id, date }: { id: string; date?: string }) {
           onError={() => setPhoto('none')}
         />
       )}
-      <p className="cue">
-        <span>Main cue</span>
-        {exercise.cue}
-      </p>
-      {exercise.caution && <p className="alert">{exercise.caution}</p>}
-      <Part title="What it helps">
-        <p>{exercise.helps}</p>
-      </Part>
-      <Part title="Setup">
-        <p>{exercise.setup}</p>
-      </Part>
-      <Part title="Steps">
-        <ol className="steps">
-          {exercise.steps.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ol>
-      </Part>
-      <Part title="Common mistake">
-        <p>{exercise.mistake}</p>
-      </Part>
-      <Part title="Easier version">
-        <p>{exercise.easier}</p>
-      </Part>
-      {exercise.harder && (
-        <Part title="Harder version">
-          <p>{exercise.harder}</p>
-        </Part>
-      )}
-      {exercise.category === 'qigong' && (
-        <Part title="For every Qigong movement">
-          <p>{qigongGuidance}</p>
-        </Part>
-      )}
+      <HowTo exercise={exercise} />
+      <VoteButtons id={id} />
       {date && planned?.prescription && (
         <LiftLog
           date={date}
@@ -102,18 +71,6 @@ export function Guide({ id, date }: { id: string; date?: string }) {
           timed={planned.prescription.seconds !== undefined}
         />
       )}
-      <a className="button quiet demo" href={demo} target="_blank" rel="noreferrer">
-        Watch a demo
-      </a>
     </article>
-  )
-}
-
-function Part({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="part">
-      <h2>{title}</h2>
-      {children}
-    </section>
   )
 }

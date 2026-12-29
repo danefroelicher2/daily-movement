@@ -1,12 +1,17 @@
+import { moreExercises } from './moreExercises'
 import type { Category, Exercise } from './types'
 
 export const categoryNames: Record<Category, string> = {
   qigong: 'Qigong',
-  'back-core': 'Back + core',
-  'ankles-hips': 'Ankles + hips',
-  strength: 'Strength',
-  plyometrics: 'Plyometrics',
+  push: 'Push',
+  pull: 'Pull',
+  legs: 'Legs',
+  core: 'Core',
+  mobility: 'Mobility + stretching',
+  ankles: 'Ankles + calves',
+  plyometrics: 'Jumps + plyometrics',
 }
+export const categories = Object.keys(categoryNames) as Category[]
 
 export const qigongGuidance =
   'Move slowly and smoothly, breathe through the nose, keep knees soft and shoulders relaxed. Let the breath set the pace and never hold it.'
@@ -14,9 +19,10 @@ export const qigongGuidance =
 export const safetyNote =
   'Stretching should feel like mild tension. Stop if you feel sharp pain, numbness, tingling or dizziness, and see a professional if it continues. This app is a personal guide, not medical advice.'
 
-const qigong: Omit<Exercise, 'category'>[] = [
+const qigong: Exercise[] = [
   {
     id: 'hold-up-sky',
+    category: 'qigong',
     name: 'Hold Up the Sky',
     helps: 'Lengthens the spine, opens the shoulders.',
     setup: 'Feet shoulder-width, hands interlaced in front of the belly, palms up.',
@@ -31,6 +37,7 @@ const qigong: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'draw-the-bow',
+    category: 'qigong',
     name: 'Draw the Bow',
     helps: 'Opens the chest and upper back, works the legs.',
     setup: 'Step into a wide stance, knees slightly bent, wrists crossed at the chest.',
@@ -45,6 +52,7 @@ const qigong: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'separate-heaven-earth',
+    category: 'qigong',
     name: 'Separate Heaven and Earth',
     helps: 'Stretches the sides of the body.',
     setup: 'Feet shoulder-width, hands in front of the belly.',
@@ -59,6 +67,7 @@ const qigong: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'look-back',
+    category: 'qigong',
     name: 'Look Back',
     helps: 'Neck and upper-back rotation.',
     setup: 'Stand tall, arms at the sides.',
@@ -73,6 +82,7 @@ const qigong: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'sway-head-tail',
+    category: 'qigong',
     name: 'Sway the Head and Tail',
     helps: 'Hips, spine and legs.',
     setup: 'Wide stance, knees bent, hands on thighs.',
@@ -88,6 +98,7 @@ const qigong: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'hands-down-legs',
+    category: 'qigong',
     name: 'Hands Down the Legs',
     helps: 'Hamstrings and the back of the body.',
     setup: 'Feet shoulder-width, hands on the lower back.',
@@ -102,6 +113,7 @@ const qigong: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'punch-steady-gaze',
+    category: 'qigong',
     name: 'Punch with a Steady Gaze',
     helps: 'Leg strength, grip and focus.',
     setup: 'Wide stance, knees bent, fists at the waist, palms up.',
@@ -116,6 +128,7 @@ const qigong: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'rise-drop-heels',
+    category: 'qigong',
     name: 'Rise and Drop the Heels',
     helps: 'Calves, balance.',
     setup: 'Feet together or slightly apart, arms relaxed.',
@@ -126,9 +139,10 @@ const qigong: Omit<Exercise, 'category'>[] = [
   },
 ]
 
-const backCore: Omit<Exercise, 'category'>[] = [
+const backCore: Exercise[] = [
   {
     id: 'cat-cow',
+    category: 'mobility',
     name: 'Cat-Cow',
     helps: 'Moves the whole spine gently.',
     setup: 'Hands under shoulders, knees under hips.',
@@ -143,6 +157,7 @@ const backCore: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'bird-dog',
+    category: 'core',
     name: 'Bird Dog',
     helps: 'Back stability and balance.',
     setup: 'Hands under shoulders, knees under hips, back flat.',
@@ -157,6 +172,7 @@ const backCore: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'dead-bug',
+    category: 'core',
     name: 'Dead Bug',
     helps: 'Deep core control.',
     setup: 'On the back, arms toward the ceiling, hips and knees at 90 degrees.',
@@ -171,6 +187,7 @@ const backCore: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'side-plank',
+    category: 'core',
     name: 'Side Plank',
     helps: 'Side core and hip stability.',
     setup: 'On one side, elbow under the shoulder, legs stacked.',
@@ -181,6 +198,7 @@ const backCore: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'open-book',
+    category: 'mobility',
     name: 'Open Book',
     helps: 'Upper-back rotation.',
     setup: 'Lie on one side, knees bent and stacked, arms straight in front with palms together.',
@@ -195,6 +213,7 @@ const backCore: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'glute-bridge',
+    category: 'legs',
     name: 'Glute Bridge',
     helps: 'Glutes and hips, supports the lower back.',
     setup: 'On the back, knees bent, feet flat and hip-width.',
@@ -209,6 +228,7 @@ const backCore: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'wall-slide',
+    category: 'mobility',
     name: 'Wall Slide',
     helps: 'Shoulder and upper-back movement.',
     setup: 'Back against a wall, elbows bent like goalposts.',
@@ -219,6 +239,7 @@ const backCore: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'band-external-rotation',
+    category: 'pull',
     name: 'Band External Rotation',
     helps: 'Rotator cuff.',
     setup:
@@ -230,9 +251,10 @@ const backCore: Omit<Exercise, 'category'>[] = [
   },
 ]
 
-const anklesHips: Omit<Exercise, 'category'>[] = [
+const anklesHips: Exercise[] = [
   {
     id: 'knee-to-wall',
+    category: 'ankles',
     name: 'Knee-to-Wall Ankle Rock',
     helps: 'Ankle bend for squatting, running and landing.',
     setup: 'Face a wall in a split stance, front toes a few inches away.',
@@ -243,6 +265,7 @@ const anklesHips: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'hip-switch-90-90',
+    category: 'mobility',
     name: '90/90 Hip Switch',
     helps: 'Hip rotation.',
     setup: 'Sit with the feet wide and knees bent, hands behind you.',
@@ -257,6 +280,7 @@ const anklesHips: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'half-kneeling-hip-flexor',
+    category: 'mobility',
     name: 'Half-Kneeling Hip Flexor Stretch',
     helps: 'The front of the hips after sitting.',
     setup: 'One knee down on a pad, the other foot in front.',
@@ -271,6 +295,7 @@ const anklesHips: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'bent-knee-calf-stretch',
+    category: 'ankles',
     name: 'Bent-Knee Calf Stretch',
     helps: 'The lower calf (soleus).',
     setup: 'Hands on a wall, one foot back.',
@@ -281,6 +306,7 @@ const anklesHips: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'single-leg-calf-raise',
+    category: 'ankles',
     name: 'Supported Single-Leg Calf Raise',
     helps: 'Calf and Achilles strength.',
     setup: 'Stand on one foot, fingertips on a wall.',
@@ -291,6 +317,7 @@ const anklesHips: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'ankle-circles',
+    category: 'ankles',
     name: 'Ankle Circles',
     helps: 'Warms up the ankles.',
     setup: 'Sit or stand with support, one foot lifted.',
@@ -301,6 +328,7 @@ const anklesHips: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'supported-squat-hold',
+    category: 'mobility',
     name: 'Supported Squat Hold',
     helps: 'Hips, ankles and comfort in a deep squat.',
     setup: 'Hold a sturdy post or door frame, feet shoulder-width or wider.',
@@ -311,6 +339,7 @@ const anklesHips: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'figure-four',
+    category: 'mobility',
     name: 'Figure-Four Stretch',
     helps: 'Glutes and outer hips.',
     setup: 'On the back, one ankle crossed over the opposite thigh.',
@@ -321,6 +350,7 @@ const anklesHips: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'hamstring-stretch',
+    category: 'mobility',
     name: 'Lying Hamstring Stretch',
     helps: 'The back of the thighs.',
     setup: 'On the back with a strap or towel around one foot, the other knee bent.',
@@ -331,6 +361,7 @@ const anklesHips: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'straight-knee-calf-stretch',
+    category: 'ankles',
     name: 'Straight-Knee Calf Stretch',
     helps: 'The upper calf (gastrocnemius).',
     setup: 'Hands on a wall, one leg back and straight.',
@@ -341,6 +372,7 @@ const anklesHips: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'tibialis-raise',
+    category: 'ankles',
     name: 'Tibialis Raise',
     helps: 'The shin muscles used in running and landing.',
     setup: 'Back against a wall, feet about a foot in front, legs straight.',
@@ -351,9 +383,10 @@ const anklesHips: Omit<Exercise, 'category'>[] = [
   },
 ]
 
-const strength: Omit<Exercise, 'category'>[] = [
+const strength: Exercise[] = [
   {
     id: 'goblet-squat',
+    category: 'legs',
     name: 'Goblet Squat',
     helps: 'Thighs, glutes and an upright squat position.',
     setup: 'Feet shoulder-width, toes slightly out, one dumbbell held upright against the chest.',
@@ -368,6 +401,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'romanian-deadlift',
+    category: 'legs',
     name: 'Romanian Deadlift',
     helps: 'Hamstrings, glutes and a strong hip hinge.',
     setup: 'Stand tall, a dumbbell in each hand in front of the thighs, knees soft.',
@@ -382,6 +416,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'reverse-lunge',
+    category: 'legs',
     name: 'Reverse Lunge',
     helps: 'Thighs, glutes and single-leg balance.',
     setup: 'Stand tall with feet hip-width and a dumbbell in each hand.',
@@ -396,6 +431,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'hamstring-curl',
+    category: 'legs',
     name: 'Hamstring Curl',
     helps: 'The back of the thighs and knee support for running.',
     setup: 'Lie face down on a leg curl machine, pad just above the heels, knees just off the edge.',
@@ -410,6 +446,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'pull-up',
+    category: 'pull',
     name: 'Pull-Up',
     helps: 'Back, arms and grip.',
     setup: 'Hang from a bar, hands just outside the shoulders, palms facing away.',
@@ -425,6 +462,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'push-up',
+    category: 'push',
     name: 'Push-Up',
     helps: 'Chest, shoulders, triceps and core.',
     setup: 'Hands just wider than the shoulders, body in one straight line from head to heels.',
@@ -440,6 +478,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'pike-push-up',
+    category: 'push',
     name: 'Pike Push-Up',
     helps: 'Shoulders and triceps, and builds toward a handstand push-up.',
     setup: 'Hands shoulder-width on the floor, hips high, body in an upside-down V.',
@@ -455,6 +494,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'inverted-row',
+    category: 'pull',
     name: 'Inverted Row',
     helps: 'Upper back, rear shoulders and arms.',
     setup: 'Lie under a bar set at about waist height, hands just outside the shoulders, heels down.',
@@ -470,6 +510,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'hollow-hold',
+    category: 'core',
     name: 'Hollow Hold',
     helps: 'Deep core strength for every calisthenics skill.',
     setup: 'On the back, knees tucked over the hips, arms by the ears.',
@@ -485,6 +526,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'dead-hang',
+    category: 'pull',
     name: 'Dead Hang',
     helps: 'Grip strength and shoulder mobility.',
     setup: 'Stand on a box under the bar, hands shoulder-width, palms facing away.',
@@ -500,6 +542,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'dumbbell-shoulder-press',
+    category: 'push',
     name: 'Dumbbell Shoulder Press',
     helps: 'Shoulders and triceps.',
     setup: 'Sit tall on a bench with back support, dumbbells at shoulder height, palms forward.',
@@ -514,6 +557,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'lateral-raise',
+    category: 'push',
     name: 'Lateral Raise',
     helps: 'The sides of the shoulders.',
     setup: 'Stand tall with a light dumbbell in each hand at the sides.',
@@ -528,6 +572,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'rear-delt-fly',
+    category: 'pull',
     name: 'Rear Delt Fly',
     helps: 'The back of the shoulders and the upper back.',
     setup: 'Hinge forward with a flat back, light dumbbells hanging under the shoulders, knees soft.',
@@ -542,6 +587,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'dumbbell-curl',
+    category: 'pull',
     name: 'Dumbbell Curl',
     helps: 'Biceps and forearms.',
     setup: 'Stand tall, a dumbbell in each hand, palms forward.',
@@ -556,6 +602,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'triceps-pushdown',
+    category: 'push',
     name: 'Triceps Pushdown',
     helps: 'The back of the upper arms.',
     setup: 'Face a high cable, hold the bar or rope, elbows tucked at the sides and bent.',
@@ -570,6 +617,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'dumbbell-bench-press',
+    category: 'push',
     name: 'Dumbbell Bench Press',
     helps: 'Chest, front of the shoulders and triceps.',
     setup: 'Lie on a flat bench, feet flat, dumbbells above the chest with straight arms.',
@@ -584,6 +632,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'chest-supported-row',
+    category: 'pull',
     name: 'Chest-Supported Row',
     helps: 'Upper and middle back without loading the lower back.',
     setup: 'Lie face down on an incline bench, feet on the floor, dumbbells hanging straight down.',
@@ -598,6 +647,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'incline-dumbbell-press',
+    category: 'push',
     name: 'Incline Dumbbell Press',
     helps: 'Upper chest, shoulders and triceps.',
     setup: 'Lie back on a bench set to about 30 degrees, feet flat, dumbbells above the upper chest.',
@@ -612,6 +662,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'lat-pulldown',
+    category: 'pull',
     name: 'Lat Pulldown',
     helps: 'The wide back muscles, and builds toward more pull-ups.',
     setup: 'Sit with the thighs under the pads, hands wider than the shoulders on the bar.',
@@ -626,6 +677,7 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'face-pull',
+    category: 'pull',
     name: 'Face Pull',
     helps: 'Rear shoulders, upper back and posture.',
     setup: 'Set a cable with a rope at about face height, step back until the arms are straight.',
@@ -640,9 +692,10 @@ const strength: Omit<Exercise, 'category'>[] = [
   },
 ]
 
-const plyometrics: Omit<Exercise, 'category'>[] = [
+const plyometrics: Exercise[] = [
   {
     id: 'pogo-hop',
+    category: 'plyometrics',
     name: 'Pogo Hop',
     helps: 'Springy ankles and Achilles tendons.',
     setup: 'Stand tall on the balls of the feet, feet hip-width, knees almost straight.',
@@ -657,6 +710,7 @@ const plyometrics: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'skip',
+    category: 'plyometrics',
     name: 'Skip',
     helps: 'Running rhythm and hip drive.',
     setup: 'Stand tall with room to move forward.',
@@ -671,6 +725,7 @@ const plyometrics: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'lateral-bound',
+    category: 'plyometrics',
     name: 'Lateral Bound',
     helps: 'Side-to-side power and landing control for basketball.',
     setup: 'Stand on one leg with a soft knee and the hips back.',
@@ -685,6 +740,7 @@ const plyometrics: Omit<Exercise, 'category'>[] = [
   },
   {
     id: 'squat-jump',
+    category: 'plyometrics',
     name: 'Squat Jump',
     helps: 'Leg power for running and jumping.',
     setup: 'Feet shoulder-width, arms relaxed.',
@@ -699,15 +755,15 @@ const plyometrics: Omit<Exercise, 'category'>[] = [
   },
 ]
 
-const tag = (category: Category, list: Omit<Exercise, 'category'>[]): Exercise[] =>
-  list.map((e) => ({ ...e, category }))
-
 export const exercises: Exercise[] = [
-  ...tag('qigong', qigong),
-  ...tag('back-core', backCore),
-  ...tag('ankles-hips', anklesHips),
-  ...tag('strength', strength),
-  ...tag('plyometrics', plyometrics),
+  ...qigong,
+  ...backCore,
+  ...anklesHips,
+  ...strength,
+  ...plyometrics,
+  ...moreExercises,
 ]
 
 export const exerciseById: ReadonlyMap<string, Exercise> = new Map(exercises.map((e) => [e.id, e]))
+
+export const inCategory = (category: Category): Exercise[] => exercises.filter((e) => e.category === category)

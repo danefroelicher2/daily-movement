@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-const read = () => window.location.hash.replace(/^#\/?/, '') || 'today'
+const read = () => window.location.hash.replace(/^#\/?/, '') || 'explore'
 
 const subscribe = (l: () => void) => {
   window.addEventListener('hashchange', l)

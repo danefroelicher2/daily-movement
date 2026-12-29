@@ -1,4 +1,4 @@
-export type Category = 'qigong' | 'back-core' | 'ankles-hips' | 'strength' | 'plyometrics'
+export type Category = 'qigong' | 'push' | 'pull' | 'legs' | 'core' | 'mobility' | 'ankles' | 'plyometrics'
 
 export interface Exercise {
   id: string

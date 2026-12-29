@@ -10,18 +10,25 @@ export interface Settings {
   safetySeen: boolean
 }
 
+/** The user's own call on a movement. Nothing in the app sets, guesses or ranks these. */
+export type Vote = 'like' | 'dislike'
+export type Votes = Readonly<Record<string, Vote>>
+
 export const defaultSettings: Settings = { sound: true, theme: 'system', safetySeen: false }
 
 export interface AppState {
   ready: boolean
   days: ReadonlyMap<DateKey, DayRecord>
   settings: Settings
+  votes: Votes
+  /** The movement last looked at in Explore, to carry on from. */
+  exploring: string | null
   /** Guided sessions left midway, by "date/section". */
   guided: Record<string, GuidedState>
   error: string | null
 }
 
-let state: AppState = { ready: false, days: new Map(), settings: defaultSettings, guided: {}, error: null }
+let state: AppState = { ready: false, days: new Map(), settings: defaultSettings, votes: {}, exploring: null, guided: {}, error: null }
 const listeners = new Set<() => void>()
 
 function set(next: Partial<AppState>) {
@@ -62,6 +69,8 @@ export async function load() {
       ready: true,
       days: new Map(days.map((d) => [d.date, d])),
       settings: { ...defaultSettings, ...(kv.settings as Partial<Settings> | undefined) },
+      votes: (kv.votes as Votes | undefined) ?? {},
+      exploring: (kv.exploring as string | undefined) ?? null,
       guided: Object.fromEntries(guided.filter(([id]) => id >= oldest)),
     })
   } catch {
@@ -121,6 +130,21 @@ export function setSettings(change: Partial<Settings>) {
   persist(() => db.saveValue('settings', settings))
 }
 
+/** Null takes the call back. */
+export function setVote(id: string, vote: Vote | null) {
+  const votes: Record<string, Vote> = { ...state.votes }
+  if (vote) votes[id] = vote
+  else delete votes[id]
+  set({ votes })
+  persist(() => db.saveValue('votes', votes))
+}
+
+export function setExploring(id: string) {
+  if (state.exploring === id) return
+  set({ exploring: id })
+  persist(() => db.saveValue('exploring', id))
+}
+
 export function setGuided(id: string, value: GuidedState | null) {
   const guided = { ...state.guided }
   if (value) guided[id] = value
@@ -129,10 +153,10 @@ export function setGuided(id: string, value: GuidedState | null) {
   persist(() => db.saveValue('guided', guided))
 }
 
-export async function replaceEverything(days: DayRecord[], settings: Settings) {
+export async function replaceEverything(days: DayRecord[], settings: Settings, votes: Votes = {}) {
   await queue
-  await db.replaceAll(days, { settings })
-  set({ days: new Map(days.map((d) => [d.date, d])), settings, guided: {}, error: null })
+  await db.replaceAll(days, { settings, votes })
+  set({ days: new Map(days.map((d) => [d.date, d])), settings, votes, exploring: null, guided: {}, error: null })
 }
 
 /** Resolves when everything changed so far is on disk. */

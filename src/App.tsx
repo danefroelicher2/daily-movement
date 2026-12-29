@@ -7,9 +7,11 @@ import { isDateKey } from './lib/dates'
 import { useRoute } from './lib/router'
 import { setSettings, useApp } from './lib/store'
 import { useToday } from './lib/useToday'
+import { Explore } from './screens/Explore'
 import { Guide } from './screens/Guide'
 import { Guided } from './screens/Guided'
 import { Library } from './screens/Library'
+import { Likes } from './screens/Likes'
 import { Progress } from './screens/Progress'
 import { Settings } from './screens/Settings'
 import { Today } from './screens/Today'
@@ -31,7 +33,7 @@ export function App() {
   useEffect(() => {
     // Braces matter: newer browsers return a promise here, which React would treat as a clean-up.
     window.scrollTo(0, 0)
-  }, [screen, a])
+  }, [screen, a, b])
 
   if (!ready) return null
   const safety = !settings.safetySeen && (
@@ -57,7 +59,11 @@ export function App() {
             {error}
           </p>
         )}
-        {screen === 'exercise' ? (
+        {screen === 'explore' ? (
+          <Explore category={a} id={b} />
+        ) : screen === 'likes' ? (
+          <Likes />
+        ) : screen === 'exercise' ? (
           <Guide key={a} id={a} date={isDateKey(b) && b <= today ? b : undefined} />
         ) : screen === 'library' ? (
           <Library />
